@@ -5,6 +5,9 @@ export const profile = {
   location: "Karachi, Pakistan",
   email: "hassanmamji9@gmail.com",
   github: "hassanmamji",
+    photo: "/profile.png",
+  summary:
+    "I build web applications with PHP and Laravel, React and Node.js. Certified through the Jawan Pakistan program.",
   // photo: "/profile.png",
    phone: "+92 322 9674510", // optional, e.g. "+92 300 1234567". Leave empty to hide it from the footer.
   about:
@@ -13,11 +16,9 @@ export const profile = {
 
 // Social links. Leave a link as "" and its icon is hidden everywhere on the site.
 export const social = {
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/hassanmamji/",
   instagram: "",
   facebook: "https://www.facebook.com/profile.php?id=100082757084361",
-  linkedin: "https://www.linkedin.com/in/hassanmamji/",
-  // instagram: "https://www.instagram.com/aapka-username",
 };
 
 
