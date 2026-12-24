@@ -5,7 +5,7 @@ export const profile = {
   location: "Karachi, Pakistan",
   email: "hassanmamji9@gmail.com",
   github: "hassanmamji",
-    photo: "/profile.png",
+    photo: "",
   summary:
     "I build web applications with PHP and Laravel, React and Node.js. Certified through the Jawan Pakistan program.",
   // photo: "/profile.png",
