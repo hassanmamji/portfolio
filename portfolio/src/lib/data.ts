@@ -6,8 +6,9 @@ export const profile = {
   email: "hassanmamji9@gmail.com",
   github: "hassanmamji",
   // photo: "/profile.png",
-  summary:
-    "I build web applications with PHP and Laravel, React and Node.js. Certified through the Jawan Pakistan program.",
+   phone: "+92 322 9674510", // optional, e.g. "+92 300 1234567". Leave empty to hide it from the footer.
+  about:
+    "I'm a passionate Full-Stack Web Developer with 2.5+ years of experience in developing modern, responsive, and dynamic web applications. Skilled in PHP, Laravel, React.js, Node.js, JavaScript, HTML, and CSS. I focus on building user-friendly solutions, writing clean code, and turning ideas into impactful digital experiences. Certified from Jawan Pakistan.",
 };
 
 // Social links. Leave a link as "" and its icon is hidden everywhere on the site.

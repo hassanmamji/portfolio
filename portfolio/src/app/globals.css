@@ -2,32 +2,104 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Single white theme */
 :root {
-  --bg: 255 255 255; --fg: 10 10 10; --muted: 96 96 96; --line: 222 222 222; --accent: 10 10 10;
+  --bg: 255 255 255;
+  --fg: 10 10 10;
+  --muted: 96 96 96;
+  --line: 222 222 222;
+  --accent: 10 10 10;
 }
 
-html { scroll-behavior: smooth; }
-body { @apply bg-bg text-fg font-sans antialiased; }
-:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; }
+html {
+  scroll-behavior: smooth;
+}
+
+/* The whole site is drawn 10% smaller on every screen, exactly like 90% browser zoom,
+   while the browser itself stays at 100%. Change 0.9 to 0.85 for smaller or 0.95 for larger. */
+html {
+  zoom: 0.95;
+}
+@supports not (zoom: 1) {
+  html {
+    font-size: 95%;
+  }
+}
+
+body {
+  @apply bg-bg text-fg font-sans antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+}
 
 .dot-grid {
   background-image: radial-gradient(rgb(var(--fg) / 0.12) 1px, transparent 1px);
   background-size: 28px 28px;
   mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, #000 30%, transparent 100%);
 }
+
 .spot {
   background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 30%), rgb(var(--accent) / 0.06), transparent 60%);
 }
+
 .caret::after {
-  content: ""; display: inline-block; width: 0.55ch; height: 1.1em; margin-left: 2px;
-  vertical-align: -0.15em; background: rgb(var(--accent)); animation: blink 1.1s steps(1) infinite;
+  content: "";
+  display: inline-block;
+  width: 0.55ch;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: rgb(var(--accent));
+  animation: blink 1.1s steps(1) infinite;
 }
-@keyframes blink { 50% { opacity: 0; } }
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee-track { animation: marquee 30s linear infinite; }
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.wa-ring {
+  animation: wa-ring 2.4s ease-out infinite;
+}
+
+.wa-ring-delay {
+  animation-delay: 1.2s;
+}
+
+@keyframes wa-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.marquee-track {
+  animation: marquee 35s linear infinite;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { animation: none !important; transition: none !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
-/* .theme-blue { --bg: 47 75 255; --fg: 255 255 255; --muted: 214 222 255; --line: 128 146 255; --accent: 255 90 54; @apply bg-bg text-fg; } */

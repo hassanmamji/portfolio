@@ -74,10 +74,7 @@ export default function Home() {
       <section id="about" className={`${wrap} py-14 sm:py-20`}>
         <Reveal>
           <SectionHead title="About" />
-          <p className="max-w-3xl text-xl leading-relaxed text-muted">
-            {profile.summary} Add a few sentences about your background and what you want to build next in{" "}
-            <code className="font-mono text-sm text-fg">src/lib/data.ts</code>.
-          </p>
+          <p className="max-w-3xl text-lg leading-relaxed text-muted sm:text-xl">{profile.about}</p>
         </Reveal>
       </section>
 

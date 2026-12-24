@@ -1,8 +1,10 @@
 import type { IconType } from "react-icons";
 import {
-  SiCss, SiExpress, SiGit, SiGithub, SiHtml5, SiJavascript, SiLaravel, SiMongodb, SiMysql,
-  SiNextdotjs, SiNodedotjs, SiPhp, SiReact, SiSupabase, SiTailwindcss, SiTypescript, SiVite,
+  SiBootstrap, SiCss, SiDocker, SiExpress, SiFigma, SiFirebase, SiGit, SiGithub, SiHtml5, SiJavascript,
+  SiLaravel, SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiNpm, SiPhp, SiPostgresql, SiPostman, SiReact,
+  SiSocketdotio, SiSupabase, SiTailwindcss, SiTypescript, SiVercel, SiVite,
 } from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
 
 // Official brand colours. Logos that are black are shown in white so they stay visible on the dark band.
 const icons: Record<string, { Icon: IconType; color: string }> = {
@@ -24,6 +26,16 @@ const icons: Record<string, { Icon: IconType; color: string }> = {
   vite: { Icon: SiVite, color: "#646CFF" },
   git: { Icon: SiGit, color: "#F05032" },
   github: { Icon: SiGithub, color: "#FFFFFF" },
+  vscode: { Icon: VscVscode, color: "#3EA6FF" },
+  vercel: { Icon: SiVercel, color: "#FFFFFF" },
+  postman: { Icon: SiPostman, color: "#FF6C37" },
+  figma: { Icon: SiFigma, color: "#F24E1E" },
+  docker: { Icon: SiDocker, color: "#2496ED" },
+  bootstrap: { Icon: SiBootstrap, color: "#9B6CF0" },
+  firebase: { Icon: SiFirebase, color: "#FFCA28" },
+  postgresql: { Icon: SiPostgresql, color: "#5B9BD5" },
+  "socket.io": { Icon: SiSocketdotio, color: "#FFFFFF" },
+  npm: { Icon: SiNpm, color: "#CB3837" },
 };
 
 const find = (name: string) => icons[name.toLowerCase().replace(/\s+/g, "")];

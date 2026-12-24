@@ -1,6 +1,6 @@
 import Link from "next/link";
 import SocialIcons from "@/components/SocialIcons";
-import { profile, projects, skills } from "@/lib/data";
+import { profile, projects, skills, social } from "@/lib/data";
 
 const nav = [
   { href: "/#skills", label: "Skills" },
@@ -9,36 +9,44 @@ const nav = [
   { href: "/#contact", label: "Contact" },
 ];
 
-const col = "font-display text-sm font-semibold text-fg";
-const item = "text-sm text-muted transition-colors hover:text-fg";
+const heading = "font-display text-sm font-semibold text-fg";
+const item = "text-sm leading-snug text-muted transition-colors hover:text-fg";
+
+// External profile links shown as plain text, only when a link is filled in data.ts
+const profiles = [
+  { label: "LinkedIn", href: social.linkedin },
+  { label: "Instagram", href: social.instagram },
+  { label: "Facebook", href: social.facebook },
+  { label: "GitHub", href: `https://github.com/${profile.github}` },
+].filter((l) => l.href);
 
 export default function Footer() {
   return (
     <footer className="border-t border-line bg-white text-fg">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-4">
           <div>
-            <h3 className={col}>Contact</h3>
+            <h3 className={heading}>Contact Me</h3>
             <ul className="mt-4 space-y-3">
+              {profile.phone && (
+                <li>
+                  <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className={item}>{profile.phone}</a>
+                </li>
+              )}
               <li>
                 <a href={`mailto:${profile.email}`} className={`${item} break-all`}>{profile.email}</a>
               </li>
-              <li>
-                <a href={`https://github.com/${profile.github}`} target="_blank" rel="noreferrer" className={item}>GitHub</a>
-              </li>
               <li className="text-sm text-muted">{profile.location}</li>
-            </ul>
-          </div>
-          <div>
-            <h3 className={col}>Technologies</h3>
-            <ul className="mt-4 space-y-3">
-              {skills.flatMap((g) => g.items).map((s) => (
-                <li key={s} className="text-sm text-muted">{s}</li>
+              {profiles.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} target="_blank" rel="noreferrer" className={item}>{l.label}</a>
+                </li>
               ))}
             </ul>
           </div>
+
           <div>
-            <h3 className={col}>Projects</h3>
+            <h3 className={heading}>Projects</h3>
             <ul className="mt-4 space-y-3">
               {projects.map((p) => (
                 <li key={p.slug}>
@@ -47,8 +55,18 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+
           <div>
-            <h3 className={col}>Quick navigation</h3>
+            <h3 className={heading}>Technologies</h3>
+            <ul className="mt-4 space-y-3">
+              {skills.flatMap((g) => g.items).map((s) => (
+                <li key={s} className="text-sm leading-snug text-muted">{s}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className={heading}>Quick Navigation</h3>
             <ul className="mt-4 space-y-3">
               {nav.map((n) => (
                 <li key={n.href}>
